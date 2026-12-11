@@ -2,6 +2,10 @@
 
 declare(strict_types=1);
 
+require dirname(__DIR__, 2) . '/vendor/autoload.php';
+
+use App\Day01\Solution;
+
 $inputPath = __DIR__ . '/input.txt';
 
 if (!is_readable($inputPath)) {
@@ -15,14 +19,9 @@ if ($raw === false) {
     exit(1);
 }
 
-$lines = preg_split("/\r\n|\n|\r/", $raw) ?: [];
-$lines = array_values(array_filter($lines, static fn(string $line): bool => $line !== ''));
-
-// Part 1
-$part1 = 0;
-
-// Part 2
-$part2 = 0;
+$solution = new Solution();
+$part1 = $solution->part1($raw);
+$part2 = $solution->part2($raw);
 
 echo "Part 1: {$part1}\n";
 echo "Part 2: {$part2}\n";
