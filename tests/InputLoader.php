@@ -11,7 +11,7 @@ final class InputLoader
     public static function puzzle(int $day): string
     {
         return self::read($day, 'input.txt', missingHint: sprintf(
-            'Fichier manquant: days/day%02d/input.txt. Exécute: docker compose run --rm php php bin/fetch-input.php %d',
+            'Fichier manquant: days/day%02d/input.txt. Exécute: make fetch day=%d',
             $day,
             $day,
         ));

@@ -7,48 +7,31 @@ Projet PHP natif (sans framework) pour résoudre les puzzles Advent of Code, en 
 - Docker et Docker Compose
 - Cookie de session AoC dans `.env` (voir `.env.example`)
 
-## Installer les dépendances
+## Commandes (Makefile)
 
 ```bash
-docker compose build
-# UID/GID (défaut 1000) : vendor/ appartient à ton utilisateur, pas à root
-UID=$(id -u) GID=$(id -g) docker compose run --rm php composer install
+make help                 # liste des cibles
+make build                # image Docker PHP
+make install              # composer install
+make test                 # PHPUnit
+make fetch day=1          # télécharge days/day01/input.txt
+make run day=1 part=1     # exécute une partie sur l'input
+make run day=1 part=2
+make new day=2            # squelette Solution + test + example.txt
 ```
 
-## Lancer PHP
-
-```bash
-docker compose run --rm php php -v
-```
-
-## Tests (TDD)
-
-```bash
-docker compose run --rm php vendor/bin/phpunit
-# ou :
-docker compose run --rm php composer test
-```
-
-La logique d'un jour vit dans `src/DayXX/Solution.php`, les tests dans `tests/DayXX/SolutionTest.php`.
-Les tests lisent `days/dayXX/example.txt` (commité) et `days/dayXX/input.txt` (via `Tests\InputLoader`, après `bin/fetch-input.php`).
+Les commandes passent par Docker Compose avec ton UID/GID (vendor/ lisible par PhpStorm).
 
 ## PhpStorm
 
-Configure un interpréteur PHP distant basé sur le service Compose `php` (Docker), avec le mapping du projet sur `/app`. Indique Composer et PHPUnit sur `vendor/autoload.php` / `vendor/bin/phpunit` du projet. Marque `src` comme Sources et `tests` comme Tests. Après `composer install` (avec ton UID), invalide les caches / resynchronise Composer si `PHPUnit\Framework\TestCase` reste non résolu.
+Configure un interpréteur PHP distant basé sur le service Compose `php` (Docker), avec le mapping du projet sur `/app`. Indique Composer et PHPUnit sur `vendor/autoload.php` / `vendor/bin/phpunit` du projet. Marque `src` comme Sources et `tests` comme Tests. Après `make install`, invalide les caches / resynchronise Composer si `PHPUnit\Framework\TestCase` reste non résolu.
 
-## Récupérer l'input d'un jour
+## Structure
 
-```bash
-cp .env.example .env   # puis renseigner AOC_SESSION
-docker compose run --rm php php bin/fetch-input.php 1
-# année optionnelle, écrasement :
-docker compose run --rm php php bin/fetch-input.php 1 2026 --force
-```
+- Logique : `src/DayXX/Solution.php` (`part1` / `part2`)
+- Tests : `tests/DayXX/SolutionTest.php` (via `Tests\InputLoader`)
+- Exemple énoncé : `days/dayXX/example.txt` (commité)
+- Input réel : `days/dayXX/input.txt` (ignoré par git, via `make fetch`)
+- Lanceur : `bin/run.php` / `make run`
 
-Écrit `days/day01/input.txt` (dossier créé si besoin). Les `input*.txt`, `.env` et `vendor/` sont ignorés par git.
-
-## Exécuter une solution
-
-```bash
-docker compose run --rm php php days/day01/solution.php
-```
+Les `input*.txt`, `.env` et `vendor/` sont ignorés par git.
