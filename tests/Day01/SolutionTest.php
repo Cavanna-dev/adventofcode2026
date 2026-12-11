@@ -6,35 +6,14 @@ namespace Tests\Day01;
 
 use App\Day01\Solution;
 use PHPUnit\Framework\TestCase;
+use Tests\InputLoader;
 
 final class SolutionTest extends TestCase
 {
     public function testPart1MultipliesTheThreeMostCommonIdsFromExample(): void
     {
         // Arrange
-        $input = <<<'TXT'
-57
-57
-55
-57
-76
-78
-57
-45
-43
-78
-43
-76
-43
-78
-57
-45
-57
-76
-43
-43
-76
-TXT;
+        $input = InputLoader::example(1);
         $solution = new Solution();
 
         // Act
@@ -42,5 +21,18 @@ TXT;
 
         // Assert
         self::assertSame(186276, $result);
+    }
+
+    public function testPart1RunsAgainstPuzzleInput(): void
+    {
+        // Arrange
+        $input = InputLoader::puzzle(1);
+        $solution = new Solution();
+
+        // Act
+        $result = $solution->part1($input);
+
+        // Assert
+        self::assertSame(51261734, $result);
     }
 }

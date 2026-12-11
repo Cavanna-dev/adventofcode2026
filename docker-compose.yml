@@ -2,6 +2,8 @@ services:
   php:
     build: .
     working_dir: /app
+    # Aligne propriétaire des fichiers (vendor/, etc.) sur l'utilisateur hôte.
+    user: "${UID:-1000}:${GID:-1000}"
     volumes:
       - .:/app
     env_file:

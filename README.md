@@ -11,7 +11,8 @@ Projet PHP natif (sans framework) pour résoudre les puzzles Advent of Code, en 
 
 ```bash
 docker compose build
-docker compose run --rm php composer install
+# UID/GID (défaut 1000) : vendor/ appartient à ton utilisateur, pas à root
+UID=$(id -u) GID=$(id -g) docker compose run --rm php composer install
 ```
 
 ## Lancer PHP
@@ -29,6 +30,11 @@ docker compose run --rm php composer test
 ```
 
 La logique d'un jour vit dans `src/DayXX/Solution.php`, les tests dans `tests/DayXX/SolutionTest.php`.
+Les tests lisent `days/dayXX/example.txt` (commité) et `days/dayXX/input.txt` (via `Tests\InputLoader`, après `bin/fetch-input.php`).
+
+## PhpStorm
+
+Configure un interpréteur PHP distant basé sur le service Compose `php` (Docker), avec le mapping du projet sur `/app`. Indique Composer et PHPUnit sur `vendor/autoload.php` / `vendor/bin/phpunit` du projet. Marque `src` comme Sources et `tests` comme Tests. Après `composer install` (avec ton UID), invalide les caches / resynchronise Composer si `PHPUnit\Framework\TestCase` reste non résolu.
 
 ## Récupérer l'input d'un jour
 
